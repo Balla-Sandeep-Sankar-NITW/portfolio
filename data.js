@@ -140,6 +140,102 @@ const SITE = {
       ],
     },
 
+
+    {
+      id: "insightforge",
+      title: "InsightForge",
+      short:
+        "A workspace where analysts clean, explore, test, model and report on their data without writing the code.",
+      summary:
+        "A multi-agent data science workspace. Upload a table and agents profile it, clean it with your approval, explore it, run statistical analysis, train and compare models, and write the report. Python does all the computing, and the language model only decides and explains.",
+      tags: ["FastAPI", "React", "LangGraph", "scikit-learn"],
+      image: "images/insightforge01.webp",
+      preview: "chat",
+      links: {
+        demo: "https://insightforge1.vercel.app/",
+        code: "https://github.com/Balla-Sandeep-Sankar-NITW/InsightForge",
+        report: "",
+      },
+      tabs: [
+        {
+          name: "Overview",
+          heading: "Overview",
+          text:
+            "Analysts spend too much of their time writing code to train models and draw charts, and too little on the analysis itself. InsightForge covers the whole tabular workflow in one guided workspace. Agents do the repetitive work, every change to your data needs your approval, and every answer is explained in plain language.",
+          listTitle: "Key Features",
+          list: [
+            "CSV, TSV and Excel upload, sample datasets, and versioned data with version comparison",
+            "Automatic profiling and AI-guided cleaning and Preprocessing, where nothing changes until you approve it",
+            "Explore with auto-generated charts, plain-English charts and questions, and a scatter-matrix pair plot",
+            "Statistics with a plain-language verdict: t-test, ANOVA, chi-square, correlation, normality, and linear and logistic regression",
+            "Dimensionality reduction with PCA, Kernel PCA, SVD, ICA, Factor analysis, LDA, t-SNE, UMAP and Isomap, shown as scree plots, 2D and 3D maps, loadings and biplots",
+            "Feature selection, time-series forecasting with backtests, and anomaly detection with reasons",
+            "Classification, regression and clustering with AutoML, Optuna tuning and live training curves",
+            "Evaluation with over-fitting checks, threshold tuning, calibration, lift, SHAP and partial dependence",
+            "Prediction playground, scoring a new file, and model download",
+            "Agent monitor that shows every agent decision as it happens",
+          ],
+        },
+        {
+          name: "How It Works",
+          heading: "How it works",
+          text:
+            "A LangGraph supervisor hands each task to a specialist agent. The agents share only references, never the data itself, and deterministic Python tools do the real work.",
+          listTitle: "Flow",
+          list: [
+            "Upload a file. The Profiling Agent checks types, missing values, outliers and likely targets",
+            "The Cleaning Agent proposes fixes with reasons, and you approve or reject each one. Every change creates a new data version",
+            "EDA and Visualization agents build charts. A plain-English request becomes a small spec, which Python validates against your real columns and draws",
+            "Analyze tools run statistical tests, reduce dimensions, rank features, forecast and find anomalies",
+            "Training runs in a background worker and streams live progress. The Evaluation Agent then compares the models and flags over-fitting",
+            "The Insights and Report agents explain the results and write a PDF of everything you did",
+          ],
+        },
+        {
+          name: "Tech Stack",
+          heading: "Tech stack",
+          text: "A React and Vite frontend, a FastAPI backend, and a LangGraph agent layer on top of the scikit-learn ecosystem.",
+          listTitle: "Tools & Technologies",
+          list: [
+            "React 18, Vite, React Router, Plotly.js, Lucide icons",
+            "FastAPI (Python), Pydantic, Server-Sent Events",
+            "LangGraph, LangChain, Groq (Llama 3.3)",
+            "scikit-learn, XGBoost, LightGBM, Optuna, SHAP",
+            "statsmodels, SciPy, UMAP, imbalanced-learn",
+            "pandas, pyarrow, SQLite, MLflow",
+            "ReportLab, matplotlib",
+            "Brevo email API",
+          ],
+        },
+        {
+          name: "Challenges",
+          heading: "Challenges",
+          text: "The hard parts were keeping the language model honest, protecting results from mistakes, and keeping a powerful tool easy to use.",
+          listTitle: "What I had to solve",
+          list: [
+            "Stopping the language model from inventing numbers by letting it return only small specs that Python validates and executes",
+            "Preventing data leakage by fitting all preprocessing inside the model pipeline and checking features for hidden answers",
+            "Training models in the background while still showing live loss curves and progress",
+            "Letting users type formulas safely, using a strict whitelist instead of running any code",
+            "Keeping cleaning plans consistent when the user edits the data midway",
+            "Making sign-in work with streaming updates and file downloads across separate frontend and backend servers",
+            "Hiding technical detail so non-coders can follow a seven-step guided journey",
+          ],
+        },
+        {
+          name: "Future Improvements",
+          heading: "Future improvements",
+          text: "Ideas I want to explore next.",
+          listTitle: "Next steps",
+          list: [
+            "Export the whole workflow as a Python script or notebook",
+            "Share datasets between users with roles",
+            "Support for text and image data",
+          ],
+        },
+      ],
+    },
+
    {
       id: "vaultmind",
       title: "VaultMind",
@@ -243,104 +339,7 @@ const SITE = {
         },
       ],
     },
-    {
-      id: "expense-tracker",
-      title: "Expense Tracker",
-      short:
-        "Full-stack expense tracker: a FastAPI backend, Neon PostgreSQL, Docker and a React dashboard with charts.",
-      summary:
-        "A full-stack app for tracking expenses and seeing where the money goes. A FastAPI REST API backed by PostgreSQL on Neon, containerized with Docker Compose, with a React dashboard on top.",
-      tags: ["FastAPI", "PostgreSQL", "Docker", "React"],
-      image: "images/expencetracker01.webp",
-      preview: "chart",
-      links: {
-        code: "https://github.com/Balla-Sandeep-Sankar-NITW/ExpenseTracker",
-      },
-      tabs: [
-        {
-          name: "Overview",
-          heading: "Overview",
-          text:
-            "Expense Tracker started as hands-on practice with a backend stack I hadn't combined before: FastAPI, PostgreSQL and Docker, with a separate React frontend. The domain is small on purpose, so the focus stays on routing, validation, database access, containerization and CORS.",
-          listTitle: "Key Features",
-          list: [
-            "Create, list, update and delete expenses",
-            "Filter expenses by year, month, day or category",
-            "Analytics endpoints for spend by month, by day and by category (current month)",
-            "React dashboard with an expense table, pie chart, bar chart and line chart",
-            "Auto-generated API docs with Swagger UI and ReDoc",
-            "Backend and frontend containerized with Docker Compose",
-          ],
-        },
-        {
-          name: "How It Works",
-          heading: "How it works",
-          text:
-            "The React app talks to the FastAPI backend over HTTP. The backend reads and writes a managed PostgreSQL database hosted on Neon.",
-          listTitle: "Flow",
-          list: [
-            "The React dashboard sends requests to the REST API under /api/v1",
-            "FastAPI validates requests with Pydantic schemas",
-            "SQLAlchemy models read and write expenses in Neon PostgreSQL",
-            "Analytics endpoints group spend by month, day and category in the database",
-            "The dashboard draws its charts from those aggregated results",
-          ],
-        },
-        {
-          name: "API & Dashboard",
-          heading: "API & dashboard",
-          text:
-            "The core of the project is the API design and the dashboard built on top of it.",
-          listTitle: "Highlights",
-          list: [
-            "Separate routers for expenses and analytics",
-            "Aggregate queries (group by month, day, category) shaped for charts",
-            "Pie chart of spend by category",
-            "Bar chart of spend by month",
-            "Line chart of spend by day for the current month",
-          ],
-        },
-        {
-          name: "Tech Stack",
-          heading: "Tech stack",
-          text: "A Python backend, a serverless Postgres database and a Vite-based React frontend.",
-          listTitle: "Tools & Technologies",
-          list: [
-            "FastAPI",
-            "SQLAlchemy",
-            "Pydantic",
-            "PostgreSQL (Neon)",
-            "React",
-            "Vite",
-            "Recharts",
-            "Docker",
-          ],
-        },
-        {
-          name: "Challenges",
-          heading: "Challenges",
-          text: "Most of the learning came from connecting the pieces so they worked together.",
-          listTitle: "What I had to solve",
-          list: [
-            "Connecting FastAPI to a managed Postgres instance instead of a local one",
-            "Writing aggregate queries and shaping the responses for charts",
-            "Setting up CORS and environment-based config between frontend and backend",
-            "Running the backend and frontend together with Docker Compose",
-          ],
-        },
-        {
-          name: "Future Improvements",
-          heading: "Future improvements",
-          text: "Ideas I want to explore next.",
-          listTitle: "Next steps",
-          list: [
-            "User accounts so each person sees only their own expenses",
-            "Monthly budgets with overspending alerts",
-            "An agent that summarizes cash outflows and suggests ways to reduce them",
-          ],
-        },
-      ],
-    },
+
 
     {
       id: "freshsense-ai",
@@ -433,6 +432,8 @@ const SITE = {
         },
       ],
     },
+
+
     {
       id: "legal-language-compiler",
       title: "Legal Risk Intelligence System",
@@ -557,7 +558,107 @@ const SITE = {
       ],
     },
 
+    {
+      id: "expense-tracker",
+      title: "Expense Tracker",
+      short:
+        "Full-stack expense tracker: a FastAPI backend, Neon PostgreSQL, Docker and a React dashboard with charts.",
+      summary:
+        "A full-stack app for tracking expenses and seeing where the money goes. A FastAPI REST API backed by PostgreSQL on Neon, containerized with Docker Compose, with a React dashboard on top.",
+      tags: ["FastAPI", "PostgreSQL", "Docker", "React"],
+      image: "images/expencetracker01.webp",
+      preview: "chart",
+      links: {
+        code: "https://github.com/Balla-Sandeep-Sankar-NITW/ExpenseTracker",
+      },
+      tabs: [
         {
+          name: "Overview",
+          heading: "Overview",
+          text:
+            "Expense Tracker started as hands-on practice with a backend stack I hadn't combined before: FastAPI, PostgreSQL and Docker, with a separate React frontend. The domain is small on purpose, so the focus stays on routing, validation, database access, containerization and CORS.",
+          listTitle: "Key Features",
+          list: [
+            "Create, list, update and delete expenses",
+            "Filter expenses by year, month, day or category",
+            "Analytics endpoints for spend by month, by day and by category (current month)",
+            "React dashboard with an expense table, pie chart, bar chart and line chart",
+            "Auto-generated API docs with Swagger UI and ReDoc",
+            "Backend and frontend containerized with Docker Compose",
+          ],
+        },
+        {
+          name: "How It Works",
+          heading: "How it works",
+          text:
+            "The React app talks to the FastAPI backend over HTTP. The backend reads and writes a managed PostgreSQL database hosted on Neon.",
+          listTitle: "Flow",
+          list: [
+            "The React dashboard sends requests to the REST API under /api/v1",
+            "FastAPI validates requests with Pydantic schemas",
+            "SQLAlchemy models read and write expenses in Neon PostgreSQL",
+            "Analytics endpoints group spend by month, day and category in the database",
+            "The dashboard draws its charts from those aggregated results",
+          ],
+        },
+        {
+          name: "API & Dashboard",
+          heading: "API & dashboard",
+          text:
+            "The core of the project is the API design and the dashboard built on top of it.",
+          listTitle: "Highlights",
+          list: [
+            "Separate routers for expenses and analytics",
+            "Aggregate queries (group by month, day, category) shaped for charts",
+            "Pie chart of spend by category",
+            "Bar chart of spend by month",
+            "Line chart of spend by day for the current month",
+          ],
+        },
+        {
+          name: "Tech Stack",
+          heading: "Tech stack",
+          text: "A Python backend, a serverless Postgres database and a Vite-based React frontend.",
+          listTitle: "Tools & Technologies",
+          list: [
+            "FastAPI",
+            "SQLAlchemy",
+            "Pydantic",
+            "PostgreSQL (Neon)",
+            "React",
+            "Vite",
+            "Recharts",
+            "Docker",
+          ],
+        },
+        {
+          name: "Challenges",
+          heading: "Challenges",
+          text: "Most of the learning came from connecting the pieces so they worked together.",
+          listTitle: "What I had to solve",
+          list: [
+            "Connecting FastAPI to a managed Postgres instance instead of a local one",
+            "Writing aggregate queries and shaping the responses for charts",
+            "Setting up CORS and environment-based config between frontend and backend",
+            "Running the backend and frontend together with Docker Compose",
+          ],
+        },
+        {
+          name: "Future Improvements",
+          heading: "Future improvements",
+          text: "Ideas I want to explore next.",
+          listTitle: "Next steps",
+          list: [
+            "User accounts so each person sees only their own expenses",
+            "Monthly budgets with overspending alerts",
+            "An agent that summarizes cash outflows and suggests ways to reduce them",
+          ],
+        },
+      ],
+    },
+
+
+    {
       id: "datalink-layer-simulation",
       title: "Data Link Layer Simulation",
       short:
@@ -787,13 +888,13 @@ const SITE = {
     eyebrow: "ABOUT ME",
     title: "The engineer behind the *projects.*",
     text:
-      "I'm Sandeep Sankar, a B.Tech student at NIT Warangal in Computer Science and Engineering (AI & Data Science). I enjoy working at the intersection of machine learning, computer vision and full-stack development. I'm passionate about building useful, real-world applications and continuously learning new technologies.",
+      "I'm Sandeep Sankar, a B.Tech student at NIT Warangal in Computer Science and Engineering (AI & Data Science). I enjoy working at the intersection of machine learning, and full-stack development. I'm passionate about building useful, real-world applications and continuously learning new technologies.",
     button: "Download Resume",
     // icon: education | location | interests | currently | open
     facts: [
       { icon: "education", label: "Education", value: "B.Tech in CSE (AI & Data Science)\nNIT Warangal" },
       { icon: "location", label: "Location", value: "Vizianagaram, Andhra Pradesh" },
-      { icon: "interests", label: "Interests", value: "Generative AI, Computer Vision, AI Agents, Full-Stack ML Apps" },
+      { icon: "interests", label: "Interests", value: "Generative AI, AI Agents, Full-Stack Applications" },
       { icon: "currently", label: "Currently", value: "Computer Networks, and practising DSA" },
       { icon: "open", label: "Open to", value: "Internships and collaboration" },
     ],
@@ -812,8 +913,8 @@ const SITE = {
   },
 
   /* ---------- Footer ---------- */
+
   footer: {
-    text: "Built with HTML, CSS and JavaScript.",
     links: [
       { label: "Home", page: "home" },
       { label: "Projects", page: "projects" },
