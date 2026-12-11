@@ -780,7 +780,7 @@ const SITE = {
       links: {
         demo: "",
         code: "https://github.com/Balla-Sandeep-Sankar-NITW/IQI-GWO-Feature-Selection-for-Image-Classification",
-        report: "",
+        report: "images/IQI-GWO_Project_Report.pdf",
       },
       tabs: [
         {
